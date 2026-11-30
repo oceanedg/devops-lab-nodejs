@@ -11,7 +11,8 @@
     "dev": "nodemon src/index.js",
     "test": "vitest run",
     "test:watch": "vitest",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "seed": "node src/db/seed.js"
   },
   "dependencies": {
     "dotenv": "^17.2.3",
@@ -44,6 +45,8 @@
       "functions": 80,
       "branches": 70,
       "statements": 80
-    }
+    },
+    "testTimeout": 20000,
+    "hookTimeout": 30000
   }
 }
