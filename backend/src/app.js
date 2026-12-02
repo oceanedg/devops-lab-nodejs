@@ -21,6 +21,8 @@ app.use(express.json())
 
 // Simple root + health endpoints
 app.get('/', (_req, res) => res.json({ ok: true, message: 'Hello from CI/CD demo 👋' }))
+// Root of the API, called by the React frontend through the Vite proxy (TD 8)
+app.get('/api', (_req, res) => res.json({ ok: true, message: 'Welcome to the FreshTrack API' }))
 app.get('/health', (_req, res) => res.status(200).send('OK'))
 
 // Auto-mount all routers placed under src/routes/auto
