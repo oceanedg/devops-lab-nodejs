@@ -1,21 +1,27 @@
-import { useEffect, useState } from 'react'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Header from './components/Header'
+import NavBar from './components/NavBar'
+import HomePage from './pages/HomePage'
+import ProductsPage from './pages/ProductsPage'
+import BatchesPage from './pages/BatchesPage'
+import MarkdownsPage from './pages/MarkdownsPage'
+import SalesPage from './pages/SalesPage'
 
 function App() {
-  const [message, setMessage] = useState('')
-
-  // Runs once, when the page opens: ask the backend for its message
-  useEffect(() => {
-    fetch('/api')
-      .then((res) => res.json())
-      .then((data) => setMessage(data.message))
-  }, [])
-
   return (
-    <>
+    <BrowserRouter>
       <Header />
-      <p>{message}</p>
-    </>
+      <NavBar />
+      <main>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/products" element={<ProductsPage />} />
+          <Route path="/batches" element={<BatchesPage />} />
+          <Route path="/markdowns" element={<MarkdownsPage />} />
+          <Route path="/sales" element={<SalesPage />} />
+        </Routes>
+      </main>
+    </BrowserRouter>
   )
 }
 
